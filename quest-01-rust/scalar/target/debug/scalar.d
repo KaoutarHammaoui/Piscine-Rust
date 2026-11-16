@@ -1,0 +1,1 @@
+/home/kaoutarhammaoui/Desktop/Piscine-Rust/quest-01-rust/scalar/target/debug/scalar: /home/kaoutarhammaoui/Desktop/Piscine-Rust/quest-01-rust/scalar/src/lib.rs /home/kaoutarhammaoui/Desktop/Piscine-Rust/quest-01-rust/scalar/src/main.rs
