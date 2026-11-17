@@ -3,5 +3,5 @@ pub fn transpose(m: Matrix) -> Matrix {
  
 }
 
-#[derive(Debug,Partial,Eq)]pub struct pub Matrix(pub(i32,i32),pub(i32,i32));
+#[derive(Debug,Partial,Eq)]pub struct Matrix(pub(i32,i32),pub(i32,i32));
 
