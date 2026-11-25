@@ -1,24 +1,29 @@
 use edit_distance::edit_distance;
-use inflections::case::{is_camel_case, is_snake_case};
 
-pub fn expected_variable(cmp: &str, expected: &str) ->Option<String> { 
-    let is_camel=is_camel_case(cmp);
-    let is_snake=is_snake_case(&cmp.to_lowercase());
-
-    if !is_camel && !is_snake {
-        return None
+pub fn expected_variable(cmp: &str, expected: &str) -> Option<String> {
+    fn is_snake(s: &str) -> bool {
+        !s.is_empty() &&
+            s.chars().all(|c| (c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_'))
     }
-    let cmp_l=cmp.to_lowercase();
-    let exp_l= expected.to_lowercase();
 
-    let dst=edit_distance(&cmp_l, &exp_l);
-    let ln= exp_l.chars().count();
+    fn is_camel(s: &str) -> bool {
+        !s.is_empty() && s.chars().all(|c| c.is_ascii_alphanumeric())
+    }
+    let cmp_l = cmp.to_lowercase();
+    let exp_l = expected.to_lowercase();
+    
+        if !is_camel(cmp) && !is_snake(&cmp_l) {
+            return None;
+        }
 
-    let sim=((ln.saturating_sub(dst) as f64/ln as f64)* 100.0).round() as usize;
+    let dst = edit_distance(&cmp_l, &exp_l);
+    let ln = exp_l.chars().count();
 
-    if sim>50{
-        Some(format!("{}%",sim))
-    }else{
+    let sim = (((ln.saturating_sub(dst) as f64) / (ln as f64)) * 100.0).round() as usize;
+
+    if sim > 50 {
+        Some(format!("{}%", sim))
+    } else {
         None
     }
 }
