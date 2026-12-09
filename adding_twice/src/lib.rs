@@ -1,0 +1,7 @@
+pub fn add_curry(n:i32)->impl Fn(i32)->i32{
+    move |x|n+x
+}
+
+pub fn twice<T:Fn(i32)->i32>(f:T) -> impl Fn(i32)->i32{
+    move |x| f(f(x))
+}
